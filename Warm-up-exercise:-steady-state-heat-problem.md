@@ -53,6 +53,8 @@ Moreover, a single skip connection is added.
 Skip connections can help...
 ![image](https://user-images.githubusercontent.com/34724641/233116374-2cad443a-d9fe-474a-984a-8f27460d5c52.png)
 
+Result:
+![Figure_1](https://user-images.githubusercontent.com/34724641/233120740-433cf995-c8fa-45c9-a7c1-b3bd0e505d21.png)
 
 
 
