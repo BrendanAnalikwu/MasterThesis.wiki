@@ -30,4 +30,4 @@ So
 $$u(\mathbf{x})=\sum_{n=1}^{N}\sum_{m=1}^{M}\frac{A_nB_m}{\pi^2(n^2+m^2)}\sin(n\pi x_1)\sin(m\pi x_2)$$
 
 The exact solution is available for the numerical solver to compute errors.
-The code for the exact solution is given in [heatproblem.h(https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h#L100).
+The code for the exact solution is given in [heatproblem.h](https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h#L100).
