@@ -14,6 +14,9 @@ The integral over the boundary disappears, since $\phi$ is zero on the boundary.
 If we write the integrals as inner products of the function space over $\Omega$, we have
 $$(\nabla u, \nabla\phi)=(f,\phi)$$
 
+The relevant code specific to this heat problem for the numerical solver is given in [heatproblem.h](https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h).
+This includes the [boundary conditions](https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h#L14), the [right hand side](https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h#L33) and the rest of the [differential equation](https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h#L76).
+
 ## Exact solution
 We rewrite the right-hand side function $f$ as follows:
 $$f(\mathbf{x})=\sum_{n=1}^{N}\sum_{m=1}^{M}A_nB_m\sin(n\pi x_1)\sin(m\pi x_2)$$
@@ -25,3 +28,6 @@ If we let $C_{nm}=\frac{A_nB_m}{\pi^2(n^2+m^2)}$, the equation is solved.
 Moreover, the boundary conditions are satisfied.
 So
 $$u(\mathbf{x})=\sum_{n=1}^{N}\sum_{m=1}^{M}\frac{A_nB_m}{\pi^2(n^2+m^2)}\sin(n\pi x_1)\sin(m\pi x_2)$$
+
+The exact solution is available for the numerical solver to compute errors.
+The code for the exact solution is given in [heatproblem.h(https://github.com/BrendanAnalikwu/MasterThesis/blob/96845cf1eecaadc2e13c40bab7c0a5b913327b87/Gascoigne/heatproblem.h#L100).
