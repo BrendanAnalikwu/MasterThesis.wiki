@@ -49,11 +49,18 @@ We train a convolutional neural network (CNN) $\mathbb{R}^{w\times h}\rightarrow
 We use a bottleneck architecture, where down-convolution is first applied to go from an image of $33\times33$ to $4\times4$ with 16 channels.
 This is then flattened and passed through several linear layers with a bottleneck shape, where the smallest layer has $64$ nodes.
 Up-convolution is then performed using deconvolutional layers (or transposed convolutional layers) to get an image that is again $33\times33$.
-Moreover, a single skip connection is added.
-Skip connections can help...
-![image](https://user-images.githubusercontent.com/34724641/233116374-2cad443a-d9fe-474a-984a-8f27460d5c52.png)
 
-Result:
+Moreover, a single skip connection is added.
+Here, the output of an earlier layer is added to the output of a layer later in the network.
+Skip connections can help battle the diminishing gradient problem, since the gradients now have to travel through less layers.
+Furthermore, the reusage of features can be helpful.
+The full network architecture is:
+![image](https://user-images.githubusercontent.com/34724641/233420164-2ca7ec9b-b893-491b-a642-d1084525313c.png)
+
+## Training
+
+
+## Results
 ![Figure_1](https://user-images.githubusercontent.com/34724641/233120740-433cf995-c8fa-45c9-a7c1-b3bd0e505d21.png)
 
 
