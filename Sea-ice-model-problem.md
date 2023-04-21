@@ -12,6 +12,35 @@ With a no-slip boundary condition: $\mathbf{v}=0$ on $\partial\Omega$.
 
 ## Rheology
 
+$$\mathbf{\sigma}=2\eta\dot{\mathbf\epsilon}'+\zeta\text{tr}(\dot{\mathbf\epsilon})I-\frac{P}{2}I$$
+
+$$\eta=e^{-2}\zeta$$
+
+$$\zeta=\frac{P}{2\Delta(\dot{\mathbf\epsilon})}$$
+
+$$P=P^*H\exp(-C(1-A))$$
+
+$$\Delta(\dot{\mathbf\epsilon})=\sqrt{2e^{-2}\dot{\mathbf\epsilon}:\dot{\mathbf\epsilon}+\text{tr}(\dot{\mathbf\epsilon})^2+\Delta_\text{min}^2}$$
+
+$$\dot{\mathbf\epsilon}=\frac{1}{2}\left(\nabla \mathbf{v}+\nabla\mathbf{v}^T\right)$$
+
+$$\dot{\mathbf\epsilon}'=\dot{\mathbf\epsilon}-\frac{1}{2}\text{tr}(\dot{\mathbf\epsilon})I$$
+
+So all in all,
+
+$$\mathbf\sigma=\frac{P^*H\exp(-C(1-A))}{2\Delta(\mathbf{v})}\left(2e^{-2}\begin{bmatrix}\frac{\partial v_x}{\partial x} & \frac{1}{2}\left(\frac{\partial v_y}{\partial x}+\frac{\partial v_x}{\partial y}\right) \\\ \frac{1}{2}\left(\frac{\partial v_y}{\partial x}+\frac{\partial v_x}{\partial y}\right) & \frac{\partial v_y}{\partial y} \end{bmatrix} + (1-e^{-2})\left(\frac{\partial v_x}{\partial x}+\frac{\partial v_y}{\partial y}\right)I-\Delta(\mathbf{v})I\right)$$
+
+or
+
+$$\mathbf\sigma=\frac{P^*H\exp(-C(1-A))}{2\Delta(\mathbf{v})}
+\begin{bmatrix}
+(1+e^{-2})\frac{\partial v_x}{\partial x} + (1-e^{-2})\frac{\partial v_y}{\partial y} - \Delta(\mathbf{v}) &
+e^{-2}\left(\frac{\partial v_y}{\partial x}+\frac{\partial v_x}{\partial y}\right) \\\
+e^{-2}\left(\frac{\partial v_y}{\partial x}+\frac{\partial v_x}{\partial y}\right) &
+(1-e^{-2})\frac{\partial v_x}{\partial x} + (1+e^{-2})\frac{\partial v_y}{\partial y} - \Delta(\mathbf{v}) \end{bmatrix}$$
+
+$$\Delta(\mathbf{v})=\sqrt{2e^{-2}\left(\left(\frac{\partial v_x}{\partial x}\right)^2+\left(\frac{\partial v_y}{\partial y}\right)^2 + \frac{1}{2}\left(\frac{\partial v_x}{\partial y}+\frac{\partial v_y}{\partial x}\right)^2\right) + \left(\frac{\partial v_x}{\partial y}+\frac{\partial v_y}{\partial x}\right)^2+\Delta_\text{min}^2}$$
+
 ## Discretisation
 We need both discretisation in time and in space.
 First, the balance equations for $H$ and $A$ are solved.
