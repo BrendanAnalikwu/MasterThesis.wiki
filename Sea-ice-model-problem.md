@@ -41,6 +41,8 @@ e^{-2}\left(\frac{\partial v_y}{\partial x}+\frac{\partial v_x}{\partial y}\righ
 
 $$\Delta(\mathbf{v})=\sqrt{2e^{-2}\left(\left(\frac{\partial v_x}{\partial x}\right)^2+\left(\frac{\partial v_y}{\partial y}\right)^2 + \frac{1}{2}\left(\frac{\partial v_x}{\partial y}+\frac{\partial v_y}{\partial x}\right)^2\right) + \left(\frac{\partial v_x}{\partial y}+\frac{\partial v_y}{\partial x}\right)^2+\Delta_\text{min}^2}$$
 
+$e=2$, $P^*=...$ and $C=...$. $\Delta_\text{min}=2\times 10^{-9}\ \text{s}^{-1}$
+
 ## Discretisation
 We need both discretisation in time and in space.
 First, the balance equations for $H$ and $A$ are solved.
