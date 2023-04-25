@@ -47,17 +47,41 @@ $e=2$, $P^*=...$ and $C=...$. $\Delta_\text{min}=2\times 10^{-9}\ \text{s}^{-1}$
 We need both discretisation in time and in space.
 First, the balance equations for $H$ and $A$ are solved.
 Then, the momentum equation is solved.
+Solving the equation in space is done using a finite elements method.
 
+### Finite Elements Method
+The basis for our solution methods is the Finite Elements Method (FEM).
+With FEM, we first write the differential equation in the weak formulation.
+To do so, we first multiply the equation with an arbitrary test function in the appropriate function space.
+Typically, this is the function space of sufficiently smooth functions satisfying the essential boundary conditions.
+After the multiplication, we integrate the functions over the domain $\Omega$ and reduce it to the lowest order, often using Gauss' theorem.
+We can then write the result as follows:
+$$A(u, \phi)=F(\phi),$$
+where $u$ is the solution, and $\phi$ is the test function.
+Depending on the choice of time-discretisation, the operators $A$ and $F$ can also depend on the value of $u$ at the previous time step.
+
+In the Galerkin method, we set $u=\sum_{i=1}^Na_i\phi_i$, where $N$ is the number of vertices in the discretised grid and $\phi_i$ is the piecewise linear basis function with $\phi_i(x_i)=1$ and $\phi_i(x_j)=0$ for $j\neq i$.
+This leaves $N$ unknown parameters $a_1,\ldots,a_N$.
+Therefore, we need $N$ equations to solve the system.
+We choose $N$ test functions and require that the weak formulation holds.
+Naturally, we choose the $N$ test functions from the linear basis functions and we get:
+$$A\left(\sum_{i=1}^Na_i\phi_i, \phi_j\right)=F(\phi_j),\ j=1,\ldots,N.$$
+
+
+
+### Solving the balance laws
 The balance laws are solved using a flux-limited Taylor-Galerkin method using subcycling for each time step $t_{n-1}\rightarrow t$.
 ...
 
-The momentum equation is solved using a simple implicit Euler method.
-with the implicit Euler method, we employ the discretised derivative with respect to time: $\frac{\mathbf{v}^n-\mathbf{v}^{n-1}}{k}$, where $\mathbf{v}^n$ is unknown and $k$ is the time step.
+
+### Solving the momentum equation
+The momentum equation is solved in time using a simple implicit Euler method.
+With the implicit Euler method, we employ the discretised derivative with respect to time: $\frac{\mathbf{v}^n-\mathbf{v}^{n-1}}{k}$, where $\mathbf{v}^n$ is unknown and $k$ is the time step.
 Therefore, we use a Newton method to find $\mathbf{v}^n$.
 
 First, we write the equation in the weak formulation $A(\mathbf{v}^n,\mathbf\phi)=F(\mathbf\phi)$:
 
-$$F(\mathbf\phi)=(\rho_\text{ice}H^n\mathbf{v}^{n-1},\mathbf\phi) + k(\mathbf\tau(t_n),\mathbf\phi)+k(f_c{\mathbf{e}_r} \times {\mathbf{v}_\text{ocean}}, \mathbf{\phi})$$
+$$F(\mathbf\phi)=(\rho_\text{ice}H^n\mathbf{v}^{n-1},\mathbf\phi) + k(\mathbf\tau_\text{atm}(t_n),\mathbf\phi)+k(f_c{\mathbf{e}_r} \times {\mathbf{v}_\text{ocean}}, \mathbf{\phi})$$
 
 and 
 
@@ -76,6 +100,8 @@ $$\mathbf{v}^{n,(l)}=\mathbf{v}^{n,(l-1)}+\mathbf{w}^{n,(l)}.$$
 The Gâteaux derivative $A'(\mathbf{v})(\mathbf{w},\mathbf{\phi})$ is given by
 
 $$A'(\mathbf{v})(\mathbf{w},\mathbf{\phi})=\left.\frac{\mathrm{d}}{\mathrm{d}s}A(\mathbf{v}+s\mathbf{w},\mathbf{\phi})\right|_{s=0}=(\rho_\text{ice}H\mathbf{w},\mathbf\phi) + k(f_c\mathbf{e}_r\times\mathbf{w},\mathbf\phi) + k(\mathbf{\sigma}'_1(\mathbf{w},\nabla\mathbf\phi) + k(\mathbf{\sigma}'_2(\mathbf{w},\nabla\mathbf\phi)-k(\mathbf\tau'_\text{ocean}(\mathbf{w}),\mathbf\phi).$$
+
+The Gâteaux derivative is linear in $\mathbf{w}$
 
 
 
