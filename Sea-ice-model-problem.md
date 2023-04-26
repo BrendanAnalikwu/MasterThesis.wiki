@@ -81,11 +81,11 @@ Therefore, we use a Newton method to find $\mathbf{v}^n$.
 
 First, we write the equation in the weak formulation $A(\mathbf{v}^n,\mathbf\phi)=F(\mathbf\phi)$:
 
-$$F(\mathbf\phi)=(\rho_\text{ice}H^n\mathbf{v}^{n-1},\mathbf\phi) + k(\mathbf\tau_\text{atm}(t_n),\mathbf\phi)+k(f_c{\mathbf{e}_r} \times {\mathbf{v}_\text{ocean}}, \mathbf{\phi})$$
+$$F(\mathbf\phi)=(\rho_\text{ice}H^n\mathbf{v}^{n-1},\mathbf\phi) + k(\mathbf\tau_\text{atm}(t_n),\mathbf\phi)+k(\rho_\text{ice}H^nf_c{\mathbf{e}_r} \times {\mathbf{v}_\text{ocean}}, \mathbf{\phi})$$
 
 and 
 
-$$A(\mathbf{v}^n,\mathbf\phi)=(\rho_\text{ice}H^n\mathbf{v}^n,\mathbf\phi) + k(f_c\mathbf{e}_r\times\mathbf{v}^n,\mathbf\phi) + k(\mathbf\sigma^n,\nabla\mathbf\phi)-k(\mathbf\tau_\text{ocean}(t_n,\mathbf{v}^n),\mathbf\phi)$$
+$$A(\mathbf{v}^n,\mathbf\phi)=(\rho_\text{ice}H^n\mathbf{v}^n,\mathbf\phi) + k(\rho_\text{ice}H^nf_c\mathbf{e}_r\times\mathbf{v}^n,\mathbf\phi) + k(\mathbf\sigma^n,\nabla\mathbf\phi)-k(\mathbf\tau_\text{ocean}(t_n,\mathbf{v}^n),\mathbf\phi)$$
 
 For each time step, we set the initial value of the momentum at $t_n$ to the result of the previous step at $t_{n-1}$: $\mathbf{v}^{n,(0)}=\mathbf{v}^{n-1}$.
 Then, we compute the $\mathbf{v}^{n,(l)}$ using the Newton step $\mathbf{v}^{n,(l)}=\mathbf{v}^{n,(l-1)}-\frac{f(\mathbf{v}^{n,(l-1)})}{f'(\mathbf{v}^{n,(l-1)})}$,
@@ -99,7 +99,7 @@ after which we set
 $$\mathbf{v}^{n,(l)}=\mathbf{v}^{n,(l-1)}+\mathbf{w}^{n,(l)}.$$
 The Gâteaux derivative $A'(\mathbf{v})(\mathbf{w},\mathbf{\phi})$ is given by
 
-$$A'(\mathbf{v})(\mathbf{w},\mathbf{\phi})=\left.\frac{\mathrm{d}}{\mathrm{d}s}A(\mathbf{v}+s\mathbf{w},\mathbf{\phi})\right|_{s=0}=(\rho_\text{ice}H\mathbf{w},\mathbf\phi) + k(f_c\mathbf{e}_r\times\mathbf{w},\mathbf\phi) + k(\mathbf{\sigma}'_1(\mathbf{w},\nabla\mathbf\phi) + k(\mathbf{\sigma}'_2(\mathbf{w},\nabla\mathbf\phi)-k(\mathbf\tau'_\text{ocean}(\mathbf{w}),\mathbf\phi).$$
+$$A'(\mathbf{v})(\mathbf{w},\mathbf{\phi})=\left.\frac{\mathrm{d}}{\mathrm{d}s}A(\mathbf{v}+s\mathbf{w},\mathbf{\phi})\right|_{s=0}=(\rho_\text{ice}H\mathbf{w},\mathbf\phi) + k(\rho_\text{ice}H^nf_c\mathbf{e}_r\times\mathbf{w},\mathbf\phi) + k(\mathbf{\sigma}'_1(\mathbf{w},\nabla\mathbf\phi) + k(\mathbf{\sigma}'_2(\mathbf{w},\nabla\mathbf\phi)-k(\mathbf\tau'_\text{ocean}(\mathbf{w}),\mathbf\phi).$$
 
 The Gâteaux derivative is linear in $\mathbf{w}$
 
