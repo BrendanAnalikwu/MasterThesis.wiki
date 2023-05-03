@@ -61,7 +61,8 @@ The full network architecture is:
 
 
 ## Results
-![Figure_1](https://user-images.githubusercontent.com/34724641/233120740-433cf995-c8fa-45c9-a7c1-b3bd0e505d21.png)
+![Results_sample](https://user-images.githubusercontent.com/34724641/235909630-aca6dbe4-5092-4cb7-8569-a2fc0281b336.png)
+![Results_loss](https://user-images.githubusercontent.com/34724641/235909640-5a78cb0a-5e7d-4997-ad7f-ca6a0b294fbd.png)
 
 
 
